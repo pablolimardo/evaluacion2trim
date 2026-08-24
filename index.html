@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consigna A4 · LAN del Taller · SCADA 6°1°</title>
+<style>
+  @page{size:A4;margin:12mm}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;color:#111;font-size:9.2pt;line-height:1.3}
+  .hoja{width:186mm;margin:0 auto}
+
+  .cab{display:flex;justify-content:space-between;align-items:flex-end;
+    border-bottom:2.5px solid #0a6ebd;padding-bottom:4px;margin-bottom:6px}
+  .cab h1{font-size:14pt;color:#0a6ebd;line-height:1}
+  .cab .sub{font-size:7.5pt;color:#555;margin-top:2px}
+  .cab .datos{font-size:7.5pt;text-align:right;color:#333}
+  .cab .datos b{color:#0a6ebd}
+
+  .fila-id{display:flex;gap:6px;margin-bottom:6px}
+  .campo{flex:1;border:1px solid #999;border-radius:3px;padding:3px 6px;font-size:8pt}
+  .campo .l{font-size:6.5pt;color:#666;text-transform:uppercase;letter-spacing:.5px}
+  .campo.var{background:#eaf4fb;border-color:#0a6ebd;flex:0 0 52mm}
+  .campo.var .l{color:#0a6ebd;font-weight:bold}
+  .campo.var .v{font-size:10.5pt;font-weight:bold;color:#0a6ebd;font-family:'Consolas',monospace}
+
+  .situacion{background:#f4f8fb;border-left:3px solid #0a6ebd;
+    padding:5px 9px;margin-bottom:6px;font-size:8.4pt}
+  .situacion b{color:#0a6ebd}
+
+  .flujo{display:flex;gap:5px;margin-bottom:6px}
+  .paso{flex:1;border:1px solid #cfe2f0;border-radius:4px;padding:4px 7px;background:#fbfdff;font-size:7.3pt;text-align:center;line-height:1.2}
+  .paso b{display:block;color:#0a6ebd;font-size:8pt;margin-bottom:1px}
+  .paso.stop{background:#fff8e6;border-color:#f0d576}
+  .paso.stop b{color:#b8860b}
+
+  .diag{display:flex;align-items:center;justify-content:center;gap:4px;
+    background:#fbfdff;border:1px dashed #a9c9e0;border-radius:4px;
+    padding:5px 4px;margin-bottom:6px;font-size:7.3pt;color:#333;flex-wrap:wrap}
+  .diag .box{border:1px solid #0a6ebd;border-radius:3px;padding:2px 7px;background:#fff;text-align:center;line-height:1.1}
+  .diag .box b{color:#0a6ebd;font-size:7.6pt}
+  .diag .sw{background:#eaf4fb}
+  .diag .fl{color:#0a6ebd;font-weight:bold}
+
+  .cols{display:flex;gap:9px}
+  .col{flex:1}
+
+  h2{font-size:9.3pt;color:#0a6ebd;border-bottom:1px solid #cfe2f0;
+    padding-bottom:2px;margin:6px 0 4px;display:flex;align-items:center;gap:5px}
+  h2 .pct{margin-left:auto;font-size:6.8pt;background:#0a6ebd;color:#fff;
+    padding:1px 7px;border-radius:9px;font-weight:normal}
+  h2 .n{background:#0a6ebd;color:#fff;width:15px;height:15px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;font-size:7.5pt}
+
+  ol,ul{margin:2px 0 2px 15px}
+  li{margin-bottom:2px}
+  .mono{font-family:'Consolas',monospace;background:#eef4f8;
+    padding:0 3px;border-radius:2px;color:#0a6ebd;font-size:8.2pt}
+
+  .tabla{width:100%;border-collapse:collapse;margin:3px 0;font-size:7.5pt}
+  .tabla th{background:#0a6ebd;color:#fff;padding:3px 4px;text-align:left;font-size:7pt}
+  .tabla td{border:1px solid #bbd4e6;padding:5px 4px;height:13px}
+
+  .pista{background:#fff8e6;border:1px solid #f0d576;border-radius:3px;
+    padding:4px 8px;margin:4px 0;font-size:7.9pt}
+  .pista b{color:#b8860b}
+
+  .aviso{background:#fdeef0;border:1px solid #e5a9b3;border-radius:3px;
+    padding:4px 8px;margin:4px 0;font-size:7.9pt}
+  .aviso b{color:#c0392b}
+
+  .check{font-size:7.9pt;margin-top:3px}
+  .check span{display:inline-block;border:1px solid #0a6ebd;border-radius:2px;
+    width:9px;height:9px;margin-right:3px;vertical-align:-1px}
+
+  .pie{border-top:1px solid #ccc;margin-top:6px;padding-top:4px;
+    font-size:6.8pt;color:#777;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+  <div class="cab">
+    <div>
+      <h1>Armá la LAN del taller</h1>
+      <div class="sub">Evaluación individual de Redes · Sistemas SCADA · 6°1° · 2° Trimestre</div>
+    </div>
+    <div class="datos">
+      <b>Escuela Industrial N°9</b><br>"15 de Noviembre" · El Calafate<br>Prof. P. Limardo · Jefatura ACPI
+    </div>
+  </div>
+
+  <div class="fila-id">
+    <div class="campo"><div class="l">Alumno/a</div><div class="v">&nbsp;</div></div>
+    <div class="campo" style="flex:0 0 26mm"><div class="l">Fecha</div><div class="v">&nbsp;</div></div>
+    <div class="campo var"><div class="l">&#9656; Tu variante (ver papelito)</div><div class="v">N&ordm; ____</div></div>
+  </div>
+
+  <div class="situacion">
+    <b>La situaci&oacute;n.</b> Las <b>7 aulas de taller</b> tienen <b>una PC cada una</b>. Van conectadas en <b>una sola LAN</b>: las 7 PCs cuelgan de <b>un switch</b>,
+    y ese switch sube por un cable al <b>router de la escuela</b> (la salida hacia internet). En una PC est&aacute; el <b>analizador de red el&eacute;ctrica</b> (maqueta de Embebidos),
+    que a futuro un sistema central va a consultar. Recib&iacute;s tu <b>rango de subred y gateway en un papelito</b>: tu trabajo es <b>repartir las IPs</b> y hacer que todo funcione.
+  </div>
+
+  <div class="flujo">
+    <div class="paso"><b>1 &middot; PAPEL</b>Dise&ntilde;&aacute;s y complet&aacute;s la tabla de IPs a mano</div>
+    <div class="paso stop"><b>2 &middot; VISTO BUENO</b>Me lo mostr&aacute;s. Sin mi OK no pas&aacute;s a la compu</div>
+    <div class="paso"><b>3 &middot; PACKET TRACER</b>Lo arm&aacute;s y prob&aacute;s los pings</div>
+    <div class="paso"><b>4 &middot; DEFENSA</b>Explic&aacute;s tus decisiones</div>
+  </div>
+
+  <div class="diag">
+    <div class="box"><b>7 PCs</b><br>una por aula</div>
+    <span class="fl">&rarr;</span>
+    <div class="box sw"><b>SWITCH</b><br>une las 7 PCs</div>
+    <span class="fl">&rarr;</span>
+    <div class="box"><b>ROUTER escuela</b><br>gateway / salida</div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+
+      <h2><span class="n">1</span> En papel <span class="pct">33%</span></h2>
+      <p style="font-size:8pt;margin-bottom:3px">Con el rango y gateway de tu papelito, complet&aacute; la tabla. <b>Todas las PCs en la misma subred.</b> Repart&iacute; una IP a cada una <b>sin repetir</b> y sin usar la direcci&oacute;n de red ni la del gateway.</p>
+      <table class="tabla">
+        <tr><th>Equipo</th><th>IP</th><th>M&aacute;scara</th><th>Fija / DHCP</th></tr>
+        <tr><td>PC Aula 1</td><td></td><td></td><td></td></tr>
+        <tr><td>PC Aula 2</td><td></td><td></td><td></td></tr>
+        <tr><td>PC Aula 3</td><td></td><td></td><td></td></tr>
+        <tr><td>PC Aula 4</td><td></td><td></td><td></td></tr>
+        <tr><td>PC Aula 5</td><td></td><td></td><td></td></tr>
+        <tr><td>PC Aula 6</td><td></td><td></td><td></td></tr>
+        <tr><td>PC Aula 7</td><td></td><td></td><td></td></tr>
+        <tr><td><b>Gateway</b></td><td></td><td>&mdash;</td><td>&mdash;</td></tr>
+      </table>
+      <p style="font-size:8pt"><b>Adem&aacute;s, respond&eacute; abajo o al dorso:</b> &iquest;eleg&iacute;s <b>IP fija o DHCP</b> para las PCs? Justific&aacute;. (El analizador va s&iacute; o s&iacute; con IP fija: explic&aacute; por qu&eacute;.)</p>
+      <div class="pista">
+        <b>Regla del barrio:</b> con <span class="mono">/24</span> todas comparten los tres primeros n&uacute;meros &rarr; se ven directo por el switch. El router solo sirve para <b>salir</b> de la LAN.
+      </div>
+
+    </div>
+    <div class="col">
+
+      <h2><span class="n">2</span> En Packet Tracer <span class="pct">33%</span></h2>
+      <ul>
+        <li><b>Con el visto bueno</b>, arm&aacute;: 7 PCs + 1 switch + 1 router (el de la escuela).</li>
+        <li>Cable&aacute; cada PC al switch y el switch al router.</li>
+        <li>Carg&aacute; IP, m&aacute;scara y gateway seg&uacute;n tu tabla ya aprobada.</li>
+        <li><b>Prob&aacute; con <span class="mono">ping</span>:</b> las 7 PCs entre s&iacute;, y una PC al gateway.</li>
+        <li>Guard&aacute; como <span class="mono">apellido-lan.pkt</span>.</li>
+      </ul>
+      <div class="check">
+        <span></span>Ping entre PCs &nbsp; <span></span>Ping al gateway &nbsp; <span></span>Analizador fijo &nbsp; <span></span>Guardado
+      </div>
+
+      <h2><span class="n">3</span> Defensa oral <span class="pct">33%</span></h2>
+      <ul>
+        <li>&iquest;Por qu&eacute; las PCs se ven <b>sin pasar por el router</b>?</li>
+        <li>&iquest;Fija o DHCP? Defend&eacute; tu elecci&oacute;n.</li>
+        <li>&iquest;Por qu&eacute; el analizador va con IP fija?</li>
+        <li>Si sumo una <b>8&ordf; PC</b>, &iquest;qu&eacute; IP le das?</li>
+        <li>Se cae un aula: &iquest;en qu&eacute; <b>capa OSI</b> busc&aacute;s?</li>
+      </ul>
+      <div class="aviso">
+        <b>Ojo:</b> cada uno tiene un <b>rango distinto</b> (mir&aacute; tu papelito). Una tabla con los n&uacute;meros de otro = mal. La defensa es <b>individual</b>: se aprueba entendiendo, no copiando.
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pie">
+    <span>Nota = Papel (33) + Packet Tracer (33) + Defensa (33). Sin visto bueno del papel no se pasa a la compu.</span>
+    <span>SCADA 6&deg;1&deg; &middot; Prof. Limardo</span>
+  </div>
+
+</div>
+</body>
+</html>
